@@ -16,7 +16,10 @@ from __future__ import annotations
 import argparse
 import asyncio
 import logging
+import os
+import socket
 import sys
+from pathlib import Path
 from typing import Optional
 
 # Importar bot.config SIEMPRE antes que qobuz_proxy para fijar QOBUZPROXY_DATA_DIR=./data
@@ -58,10 +61,90 @@ def configure_logging(level_name: str) -> None:
     logging.getLogger("zeroconf").setLevel(logging.WARNING)
 
 
+def _ensure_opus_loaded() -> None:
+    """Garantiza que libopus quede cargada en contenedores Linux sin /sbin/ldconfig en PATH."""
+    if sys.platform == "win32" or discord.opus.is_loaded():
+        return
+    if discord.opus._load_default():
+        return
+    candidates = [
+        "libopus.so.0",
+        "libopus.so",
+        "opus",
+        "/usr/lib/x86_64-linux-gnu/libopus.so.0",
+        "/usr/lib/aarch64-linux-gnu/libopus.so.0",
+        "/lib/x86_64-linux-gnu/libopus.so.0",
+        "/lib/aarch64-linux-gnu/libopus.so.0",
+        "/usr/lib/libopus.so.0",
+    ]
+    for candidate in candidates:
+        if candidate.startswith("/") and not Path(candidate).exists():
+            continue
+        try:
+            discord.opus.load_opus(candidate)
+            if discord.opus.is_loaded():
+                logger.info("Cargada librería nativa Opus desde: %s", candidate)
+                return
+        except OSError:
+            continue
+
+
+def _make_mdns_container_safe() -> None:
+    """Evita que un bloqueo de UDP 5353 (multicast) en contenedores compartidos aborte Speaker.start()."""
+    from qobuz_proxy.connect.discovery import DiscoveryService
+
+    if getattr(DiscoveryService._register_mdns, "_botqobuz_safe", False):
+        return
+
+    orig_register = DiscoveryService._register_mdns
+
+    async def _safe_register_mdns(self: DiscoveryService) -> None:
+        try:
+            await orig_register(self)
+        except Exception as exc:
+            if self._zeroconf is not None:
+                try:
+                    self._zeroconf.close()
+                except Exception:
+                    pass
+                self._zeroconf = None
+            logger.warning(
+                "mDNS local (UDP 5353) no disponible en este contenedor (%s); "
+                "usando registro directo en Qobuz Cloud (TCP 443).",
+                exc,
+            )
+
+    _safe_register_mdns._botqobuz_safe = True  # type: ignore[attr-defined]
+    DiscoveryService._register_mdns = _safe_register_mdns  # type: ignore[method-assign]
+
+
+def _resolve_available_port(bind_address: str, preferred_port: int) -> int:
+    """Usa `preferred_port` si está libre; si otro contenedor lo ocupa, asigna uno libre."""
+    check_host = "127.0.0.1" if bind_address == "0.0.0.0" else bind_address
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        try:
+            s.bind((check_host, preferred_port))
+            return preferred_port
+        except OSError:
+            pass
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind((check_host, 0))
+        fallback = int(s.getsockname()[1])
+        logger.warning(
+            "Puerto %d ocupado en este nodo; usando puerto alternativo %d",
+            preferred_port,
+            fallback,
+        )
+        return fallback
+
+
 def build_qobuz_proxy_app(settings: BotSettings) -> QobuzProxy:
     """Construye la aplicación `QobuzProxy` apuntando al backend `discord`."""
+    _ensure_opus_loaded()
+    _make_mdns_container_safe()
     register_discord_backend()
 
+    effective_port = _resolve_available_port(settings.webui_bind_address, settings.webui_port)
     speaker_uuid = generate_speaker_uuid(settings.qobuz_connect_name)
     speaker_cfg = SpeakerConfig(
         name=settings.qobuz_connect_name,
@@ -72,17 +155,25 @@ def build_qobuz_proxy_app(settings: BotSettings) -> QobuzProxy:
         http_port=0,
         bind_address=settings.webui_bind_address,
     )
-    _assign_ports([speaker_cfg], webui_port=settings.webui_port)
+    _assign_ports([speaker_cfg], webui_port=effective_port)
+    speaker_cfg.http_port = _resolve_available_port(
+        settings.webui_bind_address, speaker_cfg.http_port
+    )
 
     qp_config = Config(
-        qobuz=QobuzConfig(max_quality=settings.qobuz_max_quality),
+        qobuz=QobuzConfig(
+            user_id=os.environ.get("QOBUZ_USER_ID", "").strip(),
+            auth_token=os.environ.get("QOBUZ_AUTH_TOKEN", "").strip(),
+            email=os.environ.get("QOBUZ_EMAIL", "").strip(),
+            max_quality=settings.qobuz_max_quality,
+        ),
         device=DeviceConfig(
             name=settings.qobuz_connect_name,
             uuid=speaker_uuid,
             device_type=settings.qobuz_device_type,
         ),
         server=ServerConfig(
-            http_port=settings.webui_port,
+            http_port=effective_port,
             bind_address=settings.webui_bind_address,
         ),
         logging=LoggingConfig(level=settings.log_level),

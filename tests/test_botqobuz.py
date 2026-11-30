@@ -614,3 +614,18 @@ def test_youtube_cookies_file_passed_to_ytdlp(tmp_path, monkeypatch) -> None:
     res = YouTubeSourceService._extract_sync("ytsearch1:test", cookies_file=cookies)
     assert res is not None
     assert captured_opts.get("cookiefile") == str(cookies)
+
+
+async def test_mdns_container_safe_handles_blocked_multicast() -> None:
+    from bot.main import _make_mdns_container_safe
+    from qobuz_proxy.connect.discovery import DiscoveryService
+
+    _make_mdns_container_safe()
+    fake_discovery = SimpleNamespace(
+        _zeroconf=MagicMock(),
+        _service_info=MagicMock(),
+        _get_local_ip=lambda: (_ for _ in ()).throw(OSError("UDP 5353 blocked in container")),
+    )
+    # No debe propagar OSError cuando multicast está bloqueado en paneles como bot-hosting.net
+    await DiscoveryService._register_mdns(fake_discovery)  # type: ignore[arg-type]
+    assert fake_discovery._zeroconf is None

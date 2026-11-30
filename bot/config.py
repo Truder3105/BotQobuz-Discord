@@ -172,7 +172,12 @@ class BotSettings:
         )
 
         bind_address = os.environ.get("WEBUI_BIND_ADDRESS", "0.0.0.0").strip() or "0.0.0.0"
-        port_raw = os.environ.get("WEBUI_PORT", "8689").strip()
+        # En paneles Pterodactyl (bot-hosting.net) si no se define WEBUI_PORT usa SERVER_PORT o 8689
+        port_raw = (
+            os.environ.get("WEBUI_PORT", "").strip()
+            or os.environ.get("SERVER_PORT", "").strip()
+            or "8689"
+        )
         try:
             webui_port = int(port_raw)
         except ValueError as exc:
