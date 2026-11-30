@@ -697,11 +697,15 @@ class AudioManager:
         if item.origin == TrackOrigin.QOBUZ_SEARCH:
             return await self._qobuz_catalog.resolve_stream_url(item.qobuz_track_id)
 
-        stream_url = await self._youtube.resolve_fresh_stream_url(
-            webpage_url=item.youtube_webpage_url,
-            cached_url=item.cached_stream_url,
-            cached_at=item.cached_stream_at,
-        )
+        try:
+            stream_url = await self._youtube.resolve_fresh_stream_url(
+                webpage_url=item.youtube_webpage_url,
+                cached_url=item.cached_stream_url,
+                cached_at=item.cached_stream_at,
+            )
+        except Exception as exc:
+            logger.warning("No se pudo refrescar el stream de YouTube para '%s': %s", item.title, exc)
+            return None
         if not stream_url:
             return None
         return stream_url, item.quality_label

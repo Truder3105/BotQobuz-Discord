@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -91,6 +92,31 @@ def _ensure_dir_on_path(directory: Path) -> None:
     parts = current_path.split(os.pathsep) if current_path else []
     if dir_str not in parts:
         os.environ["PATH"] = f"{dir_str}{os.pathsep}{current_path}" if current_path else dir_str
+
+
+def ensure_js_runtime_on_path() -> None:
+    """Asegura que el binario `deno` (instalado vía pip/.local/bin) esté en PATH para yt-dlp EJS."""
+    candidates = [
+        Path(sys.executable).resolve().parent,
+        Path.home() / ".local" / "bin",
+    ]
+    try:
+        import deno  # type: ignore[import-not-found]
+
+        find_bin = getattr(deno, "find_deno_bin", None)
+        if callable(find_bin):
+            deno_exe = Path(find_bin()).resolve()
+            if deno_exe.is_file():
+                candidates.insert(0, deno_exe.parent)
+    except Exception:
+        pass
+
+    for folder in candidates:
+        if folder.is_dir():
+            _ensure_dir_on_path(folder)
+
+
+ensure_js_runtime_on_path()
 
 
 def _parse_bool(raw: str, default: bool = True) -> bool:

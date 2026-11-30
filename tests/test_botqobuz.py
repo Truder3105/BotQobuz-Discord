@@ -629,3 +629,26 @@ async def test_mdns_container_safe_handles_blocked_multicast() -> None:
     # No debe propagar OSError cuando multicast está bloqueado en paneles como bot-hosting.net
     await DiscoveryService._register_mdns(fake_discovery)  # type: ignore[arg-type]
     assert fake_discovery._zeroconf is None
+
+
+def test_youtube_bot_check_raises_auth_required_error(monkeypatch) -> None:
+    from bot.youtube_source import YouTubeAuthRequiredError
+
+    class BotBlockedYDL:
+        def __init__(self, opts):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def extract_info(self, target, download=False):
+            raise RuntimeError(
+                "ERROR: [youtube] IT5RmPy0Tf4: Sign in to confirm you’re not a bot."
+            )
+
+    monkeypatch.setattr("bot.youtube_source.yt_dlp.YoutubeDL", BotBlockedYDL)
+    with pytest.raises(YouTubeAuthRequiredError):
+        YouTubeSourceService._extract_sync("ytsearch1:gamina")

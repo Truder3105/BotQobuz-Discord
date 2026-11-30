@@ -27,6 +27,7 @@ from bot.now_playing import (
     build_queued_embed,
     format_duration,
 )
+from bot.youtube_source import YouTubeAuthRequiredError
 
 if TYPE_CHECKING:
     from bot.qobuz_cloud_connect import QobuzCloudAutoRegistrar
@@ -91,7 +92,17 @@ class MusicCog(commands.Cog):
         await interaction.response.defer()
         self.audio.remember_text_channel(interaction.channel)  # type: ignore[arg-type]
 
-        yt_track = await self.audio.youtube_service.search_or_extract(busqueda)
+        try:
+            yt_track = await self.audio.youtube_service.search_or_extract(busqueda)
+        except YouTubeAuthRequiredError:
+            await interaction.followup.send(
+                "⚠️ **YouTube bloqueó la IP de este servidor en la nube (verificación anti-bot).**\n"
+                "Para habilitar `/play` 24/7 en hosting cloud, sube tus cookies de YouTube como "
+                "`data/youtube_cookies.txt` en la pestaña **Archivos** *(no hace falta reiniciar)*, "
+                "o usa `/playqobuz` mientras el dueño esté en el canal."
+            )
+            return
+
         if yt_track is None:
             await interaction.followup.send(
                 f"❌ No encontré resultados reproducibles en YouTube para: `{busqueda}`."

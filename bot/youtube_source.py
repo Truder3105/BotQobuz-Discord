@@ -17,6 +17,8 @@ from typing import Any, Optional
 
 import yt_dlp
 
+from bot.config import DATA_DIR
+
 logger = logging.getLogger(__name__)
 
 _URL_RE = re.compile(r"^https?://", re.IGNORECASE)
@@ -30,6 +32,10 @@ _YDL_BASE_OPTS: dict[str, Any] = {
     "source_address": "0.0.0.0",
     "extract_flat": False,
 }
+
+
+class YouTubeAuthRequiredError(RuntimeError):
+    """YouTube bloqueó la consulta anónima desde la IP del servidor (anti-bot o edad)."""
 
 
 @dataclass
@@ -56,6 +62,15 @@ class YouTubeSourceService:
     def __init__(self, cookies_file: Optional[Path] = None) -> None:
         self._cookies_file = cookies_file
 
+    def _resolve_cookies_file(self) -> Optional[Path]:
+        """Detecta dinámicamente `data/youtube_cookies.txt` sin requerir reinicio tras subirlo."""
+        if self._cookies_file and self._cookies_file.is_file():
+            return self._cookies_file
+        default_cookies = DATA_DIR / "youtube_cookies.txt"
+        if default_cookies.is_file():
+            return default_cookies
+        return None
+
     async def search_or_extract(self, query: str) -> Optional[YouTubeTrackResult]:
         """Busca en YouTube (texto o URL) y devuelve la pista lista para reproducir/encolar."""
         cleaned = query.strip()
@@ -63,7 +78,7 @@ class YouTubeSourceService:
             return None
 
         target = cleaned if _URL_RE.match(cleaned) else f"ytsearch1:{cleaned}"
-        return await asyncio.to_thread(self._extract_sync, target, self._cookies_file)
+        return await asyncio.to_thread(self._extract_sync, target, self._resolve_cookies_file())
 
     async def resolve_fresh_stream_url(
         self,
@@ -75,7 +90,9 @@ class YouTubeSourceService:
         if cached_url and cached_at > 0 and (time.monotonic() - cached_at) < self.STREAM_TTL_SECONDS:
             return cached_url
 
-        refreshed = await asyncio.to_thread(self._extract_sync, webpage_url, self._cookies_file)
+        refreshed = await asyncio.to_thread(
+            self._extract_sync, webpage_url, self._resolve_cookies_file()
+        )
         return refreshed.stream_url if refreshed else None
 
     @staticmethod
@@ -90,7 +107,15 @@ class YouTubeSourceService:
             with yt_dlp.YoutubeDL(opts) as ydl:
                 info = ydl.extract_info(target, download=False)
         except Exception as exc:
-            logger.error("Error extrayendo de YouTube (%s): %s", target, exc)
+            err_text = str(exc)
+            logger.error("Error extrayendo de YouTube (%s): %s", target, err_text)
+            lowered = err_text.lower()
+            if (
+                "not a bot" in lowered
+                or "confirm your age" in lowered
+                or "--cookies" in lowered
+            ):
+                raise YouTubeAuthRequiredError(err_text) from exc
             return None
 
         if not info:
