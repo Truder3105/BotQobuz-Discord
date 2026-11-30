@@ -1,0 +1,26 @@
+services:
+  botqobuz:
+    build: .
+    image: botqobuz:latest
+    container_name: botqobuz
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Dentro del contenedor el panel debe escuchar en todas las interfaces;
+      # el puerto se publica SOLO en 127.0.0.1 del VPS (ver "ports").
+      WEBUI_BIND_ADDRESS: 0.0.0.0
+      WEBUI_PORT: 8689
+      QOBUZ_CLOUD_CONNECT: "true"
+      FFMPEG_PATH: /usr/bin/ffmpeg
+    volumes:
+      # Sesión OAuth de Qobuz (credentials.json) y cookies opcionales de YouTube
+      - ./data:/app/data
+    ports:
+      # Panel OAuth accesible solo desde el propio servidor (usa túnel SSH para abrirlo).
+      # NO lo expongas a Internet: da control sobre tu cuenta de Qobuz.
+      - "127.0.0.1:8689:8689"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

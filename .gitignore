@@ -1,0 +1,59 @@
+# ============================================================================
+# 1. Secretos, Variables de Entorno y Tokens (CRÍTICO — NUNCA SUBIR)
+# ============================================================================
+.env
+.env.*
+!.env.example
+
+# Sesiones OAuth de Qobuz, cookies de YouTube y llaves privadas
+data/
+credentials.json
+*credentials*.json
+*token*.json
+*cookies*.txt
+*.cookies
+config.yaml
+config.yml
+*.pem
+*.key
+*.secret
+
+# ============================================================================
+# 2. Entornos Virtuales y Empaquetado Python
+# ============================================================================
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ============================================================================
+# 3. Cachés de Tests, Linters y Tipado
+# ============================================================================
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# ============================================================================
+# 4. Logs, Comprimidos Temporales, IDE y Sistema Operativo
+# ============================================================================
+*.log
+logs/
+*.zip
+*.tar.gz
+.vscode/
+.idea/
+.agents/
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "botqobuz"
+version = "0.1.0"
+description = "Bot híbrido de Discord con receptor Qobuz Connect en tiempo real, /playqobuz y YouTube (/play)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "discord.py[voice]>=2.7.0,<2.8.0",
+    "davey>=0.1.0,<0.2.0",
+    "yt-dlp>=2025.1.0",
+    "python-dotenv>=1.0.1",
+    "qobuz-proxy @ git+https://github.com/leolobato/qobuz-proxy.git",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+botqobuz = "bot.main:cli_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bot*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
