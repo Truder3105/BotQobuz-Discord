@@ -4,73 +4,73 @@
 
 <br />
 
-### 🌐 **🇪🇸 Español** · [🇬🇧 **Read in English (README.en.md)**](README.en.md)
+### 🌐 **🇬🇧 English** · [🇪🇸 **Leer en Español (README.es.md)**](README.es.md)
 
 [![Release](https://img.shields.io/github/v/release/Truder3105/BotQobuz-Discord?color=F5C542&label=Release)](https://github.com/Truder3105/BotQobuz-Discord/releases)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![discord.py 2.7 + DAVE E2EE](https://img.shields.io/badge/discord.py-2.7%20(DAVE%20E2EE)-5865F2?logo=discord&logoColor=white)](https://github.com/Rapptz/discord.py)
 [![Qobuz Connect Hi-Res](https://img.shields.io/badge/Qobuz%20Connect-FLAC%2024--bit%2F192kHz-0070F3)](https://www.qobuz.com/)
 [![Free Cloud 256MB Ready](https://img.shields.io/badge/Free%20Cloud-256MB%20RAM%20Ready-10B981)](https://bot-hosting.net/)
-[![License: MIT](https://img.shields.io/badge/Licencia-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/Truder3105/BotQobuz-Discord?style=social)](https://github.com/Truder3105/BotQobuz-Discord/stargazers)
 
-**Convierte tu bot de Discord en un receptor oficial de Qobuz Connect en tiempo real (Hi-Res FLAC), con búsqueda directa `/playqobuz` y reproducción 24/7 desde YouTube (`/play`).**
+**Turn your Discord bot into a real-time Qobuz Connect receiver (Hi-Res FLAC up to 24-bit/192 kHz), combined with `/playqobuz` catalog search and 24/7 YouTube (`/play`) playback.**
 
 </div>
 
 ---
 
-## 📸 Vista Previa en Vivo
+## 📸 Live Preview
 
 <table>
   <tr>
-    <th width="55%">🟦 Salida nativa en Qobuz Desktop & Móvil</th>
-    <th width="45%">🎛️ Tarjetas y controles en Discord</th>
+    <th width="55%">🟦 Native Qobuz Connect Output (Desktop & Mobile)</th>
+    <th width="45%">🎛️ Rich Discord Now-Playing & Controls</th>
   </tr>
   <tr>
     <td align="center">
-      <img src="docs/assets/qobuz-connect-desktop.png" alt="Qobuz Connect seleccionando BotQobuz Discord en Hi-Res" width="100%" />
+      <img src="docs/assets/qobuz-connect-desktop.png" alt="Qobuz Connect selecting BotQobuz Discord in Hi-Res" width="100%" />
       <br />
-      <sub>Aparece automáticamente en Windows, macOS, Android, iOS y Web vía Qobuz Cloud (puerto 443) sin depender de estar en la misma red Wi-Fi.</sub>
+      <sub>Automatically appears on Windows, macOS, Android, iOS, and Web via Qobuz Cloud (port 443) — no shared local Wi-Fi/LAN required.</sub>
     </td>
     <td align="center">
-      <img src="docs/assets/discord-live-embeds.png" alt="Tarjetas en vivo de Qobuz Connect y /playqobuz en Discord" width="100%" />
+      <img src="docs/assets/discord-live-embeds.png" alt="Discord Now Playing embeds for Qobuz Connect and /playqobuz" width="100%" />
       <br />
-      <sub>Soporta Qobuz Connect en vivo (<code>🟦</code>), búsqueda directa <code>/playqobuz</code> (<code>💠</code>), YouTube libre <code>/play</code> (<code>🔴</code>) y control bidireccional.</sub>
+      <sub>Supports live Qobuz Connect (<code>🟦</code>), direct <code>/playqobuz</code> search (<code>💠</code>), free <code>/play</code> YouTube (<code>🔴</code>), and two-way playback controls.</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## ✨ ¿Qué hace único a BotQobuz Discord?
+## ✨ Key Features
 
-- 🟦 **Qobuz Connect en Tiempo Real (Cloud WSS `443` + mDNS):** Aparece directamente en *"Elige tu salida de audio"* dentro de tu app oficial de **Qobuz en Windows, macOS, Android, iOS y Web**, incluso cuando el bot corre en un servidor en la nube remoto. Cambia de pista, adelanta en la barra de progreso (*seek*) y ajusta el volumen en vivo desde Qobuz.
-- 💠 **Comando `/playqobuz` con Autocompletado en Vivo:** Busca canciones o pega enlaces de Qobuz directamente desde Discord en calidad **FLAC Lossless / Hi-Res (hasta 24-bit / 192 kHz)**.
-- 🔴 **Comando `/play` (YouTube 24/7 para Todos):** Libre para cualquier miembro de tu servidor aunque tú no estés conectado. Incluye un motor JS en memoria con **`quickjs-ng` (~3 MB de RAM)** y caché persistente en disco para responder en ~2 segundos incluso en contenedores gratuitos de **256 MB de RAM**.
-- 🔒 **Protección Automática de tu Cuenta Qobuz:** Qobuz Connect y `/playqobuz` solo funcionan mientras el dueño (`OWNER_DISCORD_ID`) está presente en el canal de voz. Si sales del canal, el bot pausa tu app de Qobuz y limpia las pistas de Qobuz en cola, pero **mantiene sonando YouTube sin interrumpir a tus amigos**.
-- 🔐 **Audio Cifrado DAVE (MLS E2EE):** Totalmente compatible con el nuevo cifrado obligatorio de extremo a extremo en canales de voz de Discord (`discord.py 2.7` + `davey 0.1.x` + `PyNaCl`).
+- 🟦 **Real-Time Qobuz Connect Cloud Receiver (WSS `443` + mDNS):** Shows up directly inside the *"Choose your audio output"* menu in the official **Qobuz Desktop (Windows/macOS), Android, iOS, and Web** apps — even when hosted remotely on a cloud server. Control tracks, queues, scrubbing (*seek*), and volume live from your Qobuz app.
+- 💠 **`/playqobuz` with Live Autocomplete:** Search tracks or paste Qobuz links right inside Discord in **FLAC Lossless / Hi-Res quality (up to 24-bit / 192 kHz)**.
+- 🔴 **`/play` (24/7 YouTube for Everyone):** Open to every server member even when the Qobuz account owner is offline. Powered by an in-process **`quickjs-ng` (~3 MB RAM)** JS challenge solver + persistent disk player cache so searches resolve in ~2 seconds even inside **256 MB RAM** free cloud containers.
+- 🔒 **Automatic Qobuz Account Protection:** Qobuz Connect and `/playqobuz` only stream while the owner (`OWNER_DISCORD_ID`) is inside the voice channel. The moment the owner leaves voice, the bot automatically pauses Qobuz and purges queued Qobuz tracks while **keeping YouTube tracks playing uninterrupted for everyone else**.
+- 🔐 **Discord DAVE (MLS E2EE) Voice Encryption:** 100% compatible with Discord's mandatory end-to-end encrypted voice protocol (`discord.py 2.7` + `davey 0.1.x` + `PyNaCl`).
 
 ---
 
-## 🏗️ Arquitectura de Funcionamiento
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
-    subgraph Fuentes["Fuentes de Audio"]
-        QC["🟦 App Qobuz Oficial\n(PC / Android / iOS / Web)"]
-        QS["💠 /playqobuz\n(Catálogo FLAC / Hi-Res)"]
+    subgraph Sources["Audio Sources"]
+        QC["🟦 Official Qobuz App\n(Desktop / Android / iOS / Web)"]
+        QS["💠 /playqobuz\n(FLAC / Hi-Res Catalog)"]
         YT["🔴 /play\n(YouTube + QuickJS-NG)"]
     end
 
-    subgraph Nucleo["BotQobuz Discord (Python 3.12 Asyncio)"]
-        CR["☁️ QobuzCloudAutoRegistrar\n(WSS Puerto 443)"]
-        AM["🎛️ AudioManager\n(Prioridad en vivo + Cola híbrida\n+ Guardián de presencia)"]
+    subgraph Core["BotQobuz Discord (Python 3.12 Asyncio)"]
+        CR["☁️ QobuzCloudAutoRegistrar\n(WSS Port 443)"]
+        AM["🎛️ AudioManager\n(Live Priority + Hybrid Queue\n+ Owner Presence Guard)"]
         FF["⚡ FFmpeg -> Opus 48 kHz"]
     end
 
-    subgraph Discord["Servidor de Discord"]
-        VC["🔊 Canal de Voz\n(Cifrado DAVE E2EE)"]
+    subgraph Discord["Discord Server"]
+        VC["🔊 Voice Channel\n(DAVE E2EE Encrypted)"]
     end
 
     QC <-->|"Qobuz Connect"| CR
@@ -82,48 +82,48 @@ flowchart LR
 
 ---
 
-## 🎛️ Comandos Slash Disponibles
+## 🎛️ Slash Commands
 
-| Comando | Quién puede usarlo | Descripción |
+| Command | Access | Description |
 | :--- | :--- | :--- |
-| `/play <búsqueda o URL>` | Todos | Busca y reproduce o añade a la cola cualquier canción o enlace de **YouTube**. |
-| `/playqobuz <búsqueda o URL>` | Dueño *(o miembros con el dueño en sala)* | Busca con **autocompletado en vivo** en el catálogo de **Qobuz** en calidad FLAC / Hi-Res. |
-| `/nowplaying` | Todos | Muestra la tarjeta actual con carátula, origen (`🟦`/`💠`/`🔴`), calidad de audio y progreso. |
-| `/queue` | Todos | Lista la pista actual y las próximas canciones en cola identificando si son de Qobuz o YouTube. |
-| `/pause` / `/resume` | Todos | Pausa o reanuda tanto la cola híbrida como una transmisión en vivo de Qobuz Connect. |
-| `/skip` | Todos | Salta a la siguiente canción de la cola o avanza pista directamente en tu app Qobuz. |
-| `/stop` | Todos | Detiene la reproducción actual y vacía la cola. |
-| `/join` / `/leave` | Todos | Conecta o desconecta manualmente al bot de tu canal de voz. |
-| `/qobuzstatus` | Todos | Verifica el estado del enlace con **Qobuz Cloud (`☁️`)**, sesión OAuth y presencia del dueño. |
+| `/play <query or URL>` | Everyone | Search and play/enqueue any song or URL from **YouTube**. |
+| `/playqobuz <query or URL>` | Owner *(or members with owner in channel)* | Search **Qobuz** with live autocomplete and stream in FLAC / Hi-Res. |
+| `/nowplaying` | Everyone | Show the current track card with cover art, source badge (`🟦`/`💠`/`🔴`), audio quality, and progress bar. |
+| `/queue` | Everyone | List the currently playing track and upcoming queue items (Qobuz & YouTube). |
+| `/pause` / `/resume` | Everyone | Pause or resume either the hybrid queue or an active live Qobuz Connect stream. |
+| `/skip` | Everyone | Skip to the next queued song or advance to the next track in your Qobuz app. |
+| `/stop` | Everyone | Stop playback and clear the queue. |
+| `/join` / `/leave` | Everyone | Manually join or leave your voice channel. |
+| `/qobuzstatus` | Everyone | Check **Qobuz Cloud (`☁️`)** link status, OAuth session, and owner voice presence. |
 
-> 💡 **Tip de calidad en Discord:** Entra a *Editar canal* en tu canal de voz de Discord y sube la **Tasa de bits (Bitrate)** al máximo permitido por tu servidor (`96 kbps` gratis, o `128`–`384 kbps` con mejoras Nitro) para aprovechar al máximo la fuente FLAC de Qobuz.
-
----
-
-## 🛠️ Paso Previo: Crear tu Bot en Discord (2 minutos)
-
-1. Entra al [Discord Developer Portal](https://discord.com/developers/applications) y pulsa **New Application**.
-2. En la sección **Bot**, pulsa **Reset Token** y guarda tu **`DISCORD_BOT_TOKEN`**. *(No necesitas activar ningún Privileged Gateway Intent).*
-3. En **OAuth2 → URL Generator**:
-   - **Scopes:** `bot` y `applications.commands`.
-   - **Bot Permissions:** `View Channels`, `Connect`, `Speak`, `Send Messages` y `Embed Links`.
-4. Abre el enlace generado e invita el bot a tu servidor.
-5. En Discord, activa el *Modo Desarrollador* (*Ajustes → Avanzado*), haz clic derecho sobre tu perfil para copiar tu **`OWNER_DISCORD_ID`** y clic derecho sobre tu servidor para copiar tu **`DISCORD_GUILD_ID`**.
+> 💡 **Discord Bitrate Tip:** Edit your Discord voice channel settings and raise the **Bitrate** slider to the maximum allowed by your server (`96 kbps` free, or `128`–`384 kbps` on boosted servers) for the cleanest Opus encoding from Qobuz FLAC streams.
 
 ---
 
-## 🚀 Opción 1: Ejecución Local en tu PC (Windows / Linux / macOS)
+## 🛠️ Prerequisite: Create Your Discord Bot (2 minutes)
 
-Ideal para probar el bot al instante y generar por primera vez tu archivo de sesión OAuth de Qobuz (`data/credentials.json`).
+1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**.
+2. Open the **Bot** tab, click **Reset Token**, and copy your **`DISCORD_BOT_TOKEN`**. *(No Privileged Gateway Intents are required).*
+3. Open **OAuth2 → URL Generator**:
+   - **Scopes:** `bot` and `applications.commands`.
+   - **Bot Permissions:** `View Channels`, `Connect`, `Speak`, `Send Messages`, `Embed Links`.
+4. Open the generated URL to invite the bot to your Discord server.
+5. Enable *Developer Mode* in Discord (*Settings → Advanced*), right-click your profile to copy your **`OWNER_DISCORD_ID`**, and right-click your server icon to copy **`DISCORD_GUILD_ID`**.
 
-### 1. Requisitos
-- **Python 3.12** *(evita Python 3.13+, ya que eliminó el módulo estándar `audioop` usado por `discord.py`)*.
-- **FFmpeg** instalado. En Windows puedes instalar ambos con un solo comando en PowerShell:
+---
+
+## 🚀 Option 1: Run Locally (Windows / Linux / macOS)
+
+Great for instant local playback and generating your one-time Qobuz OAuth session file (`data/credentials.json`).
+
+### 1. Requirements
+- **Python 3.12** *(avoid Python 3.13+, which removed standard library `audioop` required by `discord.py` voice)*.
+- **FFmpeg** installed. On Windows, install both in one PowerShell command:
   ```powershell
   winget install Python.Python.3.12 Gyan.FFmpeg
   ```
 
-### 2. Clonar e instalar
+### 2. Clone & install
 ```powershell
 git clone https://github.com/Truder3105/BotQobuz-Discord.git
 cd BotQobuz-Discord
@@ -133,98 +133,97 @@ python -m venv .venv
 
 Copy-Item .env.example .env
 ```
-Abre `.env` y completa `DISCORD_BOT_TOKEN`, `OWNER_DISCORD_ID` y `DISCORD_GUILD_ID`.
+Edit `.env` with your `DISCORD_BOT_TOKEN`, `OWNER_DISCORD_ID`, and `DISCORD_GUILD_ID`.
 
-### 3. Iniciar sesión en Qobuz (una sola vez) y arrancar
-1. Ejecuta [`iniciar_bot.bat`](iniciar_bot.bat) (o `.\.venv\Scripts\python app.py`).
-2. Abre **`http://localhost:8689`** en tu navegador e inicia sesión con tu cuenta de Qobuz.
-3. Se guardará tu sesión en `data/credentials.json` y el altavoz quedará registrado en **Qobuz Cloud**.
-4. Conéctate a un canal de voz en Discord, selecciona **BotQobuz Discord** en tu app de Qobuz ¡y dale Play!
-
----
-
-## ☁️ Opción 2: Hosting Gratis 24/7 en la Nube (`bot-hosting.net` / Pterodactyl)
-
-Este repositorio incluye [`app.py`](app.py), [`requirements.txt`](requirements.txt) y optimización de memoria para funcionar **24/7 gratis con tu PC apagada** dentro de los **256 MB de RAM** de [bot-hosting.net](https://bot-hosting.net/) o cualquier panel Pterodactyl.
-
-### 1. Configurar el despliegue desde GitHub
-1. Crea un despliegue de **Python** en `bot-hosting.net`.
-2. En **Configuración → Inicio**:
-   - **Versión de ejecución:** `Python 3.12` *(incluye `ffmpeg` y `libopus` preinstalados)*.
-   - **Archivo de entrada:** `app.py`
-3. En **Configuración → GitHub**, vincula el repositorio `Truder3105/BotQobuz-Discord` (rama `main`) y haz *Pull*.
-4. Inicia el servidor una vez en **Consola** para que instale automáticamente los paquetes de `requirements.txt`.
-
-### 2. Subir tus credenciales de forma privada
-Gracias a [`.gitignore`](.gitignore), tus claves **solo viven en tu contenedor privado** y no se borran al actualizar código:
-1. En la pestaña **Archivos**, sube en la raíz tu archivo `.env`.
-2. Entra en la carpeta **`data/`** y sube tu `credentials.json` *(generado en tu PC al autenticarte en `:8689`, o define `QOBUZ_USER_ID` y `QOBUZ_AUTH_TOKEN` dentro de `.env`)*.
-
-### 3. Habilitar YouTube (`/play`) sin bloqueo anti-bot en la nube
-YouTube bloquea descargas anónimas desde IPs de centros de datos. Para que `/play` funcione 24/7 durante meses:
-1. Instala en Chrome o Edge la extensión [**Get cookies.txt LOCALLY**](https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc) y actívala para ventanas **InPrivate / Incógnito**.
-2. Abre una ventana **InPrivate** (`Ctrl + Shift + N`), entra a `https://www.youtube.com` e inicia sesión *(se recomienda usar una cuenta de Google secundaria)*.
-3. En esa **misma pestaña**, entra a `https://www.youtube.com/robots.txt`.
-4. Haz clic en la extensión → **Export** y guarda el archivo como **`youtube_cookies.txt`**.
-5. **Cierra la ventana InPrivate de inmediato** *(sin cerrar sesión en YouTube; así las cookies quedan congeladas y no rotan)*.
-6. Sube `youtube_cookies.txt` dentro de **`data/`** en la pestaña **Archivos** y pulsa **Reiniciar**.
+### 3. Link Qobuz once & start
+1. Run [`iniciar_bot.bat`](iniciar_bot.bat) (or `python app.py`).
+2. Visit **`http://localhost:8689`** in your browser and sign in to Qobuz.
+3. Your token is saved locally to `data/credentials.json` and the speaker auto-registers on **Qobuz Cloud**.
+4. Join a Discord voice channel, select **BotQobuz Discord** in your Qobuz app, and press Play!
 
 ---
 
-## 🐳 Opción 3: Despliegue 24/7 con Docker (VPS / Raspberry Pi / Home Server)
+## ☁️ Option 2: Free 24/7 Cloud Hosting (`bot-hosting.net` / Pterodactyl)
 
-Incluye [`Dockerfile`](Dockerfile) y [`docker-compose.yml`](docker-compose.yml) compatibles con `x86_64` y `ARM64` (Oracle Cloud Always Free, Hetzner, DigitalOcean, Raspberry Pi, Coolify):
+Includes [`app.py`](app.py), [`requirements.txt`](requirements.txt), and memory optimizations to run **24/7 for free with your PC turned off** inside [bot-hosting.net](https://bot-hosting.net/) (**256 MB RAM** tier) or any Pterodactyl panel.
+
+### 1. Connect the GitHub repository
+1. Create a **Python** deployment on `bot-hosting.net`.
+2. Under **Configuration → Startup**:
+   - **Runtime Version:** `Python 3.12` *(ships with `ffmpeg` and `libopus` preinstalled)*.
+   - **Entry File:** `app.py`
+3. Under **Configuration → GitHub**, connect `Truder3105/BotQobuz-Discord` (`main` branch) and pull.
+4. Start the server once in **Console** so it installs all dependencies from `requirements.txt`.
+
+### 2. Upload your private credentials
+Because [`.gitignore`](.gitignore) excludes `.env` and `data/`, your credentials **stay strictly inside your private container** and survive future Git pulls:
+1. In the **Files** tab, upload your `.env` file to the root directory.
+2. Open the **`data/`** folder and upload your `credentials.json` *(generated locally at `:8689`, or set `QOBUZ_USER_ID` and `QOBUZ_AUTH_TOKEN` directly inside `.env`)*.
+
+### 3. Enable 24/7 YouTube (`/play`) on datacenter IPs
+YouTube blocks anonymous requests from shared cloud datacenter IPs. Use this **Incognito freeze workflow** so your cookies don't rotate or expire:
+1. Install [**Get cookies.txt LOCALLY**](https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc) in Chrome/Edge and allow it in **Incognito / InPrivate**.
+2. Open an **Incognito / InPrivate** window (`Ctrl + Shift + N`), go to `https://www.youtube.com`, and sign in *(a secondary Google account is recommended)*.
+3. In that **exact same tab**, navigate to `https://www.youtube.com/robots.txt`.
+4. Click the extension → **Export**, and save the file as **`youtube_cookies.txt`**.
+5. **Close the Incognito window immediately** *(without logging out; this freezes the session tokens so they stay valid for months)*.
+6. Upload `youtube_cookies.txt` inside **`data/`** in your panel's **Files** tab and click **Restart**.
+
+---
+
+## 🐳 Option 3: 24/7 Docker Deployment (VPS / Raspberry Pi / Home Server)
+
+Multi-arch [`Dockerfile`](Dockerfile) and [`docker-compose.yml`](docker-compose.yml) ready for `x86_64` and `ARM64` (Oracle Cloud Always Free, Hetzner, DigitalOcean, Raspberry Pi, Coolify):
 
 ```bash
 git clone https://github.com/Truder3105/BotQobuz-Discord.git
 cd BotQobuz-Discord
 
 cp .env.example .env
-# Copia tu .env y opcionalmente data/credentials.json + data/youtube_cookies.txt
+# Add your .env and optionally data/credentials.json + data/youtube_cookies.txt
 
 docker compose up -d --build
 docker compose logs -f
 ```
 
-> 🔐 **Seguridad del puerto Web OAuth:** [`docker-compose.yml`](docker-compose.yml) expone `8689` únicamente en `127.0.0.1:8689`. Para autenticarte por primera vez en un VPS remoto, abre un túnel SSH (`ssh -L 8689:127.0.0.1:8689 usuario@IP_SERVIDOR`) y visita `http://localhost:8689`.
+> 🔐 **Web OAuth Port Security:** [`docker-compose.yml`](docker-compose.yml) binds port `8689` exclusively to `127.0.0.1:8689`. To sign in for the first time on a remote VPS, open an SSH tunnel (`ssh -L 8689:127.0.0.1:8689 user@SERVER_IP`) and open `http://localhost:8689`.
 
 ---
 
-## ⚙️ Variables de Configuración (`.env`)
+## ⚙️ Environment Variables (`.env`)
 
-| Variable | Obligatoria | Por defecto | Descripción |
+| Variable | Required | Default | Description |
 | :--- | :---: | :---: | :--- |
-| `DISCORD_BOT_TOKEN` | ✅ | — | Token del bot obtenido en Discord Developer Portal. |
-| `OWNER_DISCORD_ID` | ✅ | — | Tu ID numérico de usuario en Discord (autoriza el uso de Qobuz). |
-| `DISCORD_GUILD_ID` | Opcional | Vacío | ID de tu servidor para sincronizar los Slash Commands al instante. |
-| `QOBUZ_CONNECT_NAME` | Opcional | `BotQobuz Discord` | Nombre con el que aparece el altavoz en tu app de Qobuz. |
-| `QOBUZ_DEVICE_TYPE` | Opcional | `speaker` | Icono en Qobuz (`speaker`, `headphones`, `streamer`, `computer`, `soundbar`, `tv`, `cast`, `mobile`). |
-| `QOBUZ_MAX_QUALITY` | Opcional | `6` | `5` = MP3 320k · `6` = FLAC CD 16/44.1 *(recomendado para Discord 48kHz)* · `7` = Hi-Res 96kHz · `27` = Hi-Res 192kHz. |
-| `QOBUZ_ALLOW_OTHERS_WHEN_OWNER_PRESENT` | Opcional | `true` | Permite que otros miembros en tu mismo canal usen `/playqobuz` mientras tú estés dentro. |
-| `QOBUZ_CLOUD_CONNECT` | Opcional | `true` | Auto-registro directo en Qobuz Cloud (`TCP 443`) sin depender de mDNS local. |
-| `QOBUZ_USER_ID` / `QOBUZ_AUTH_TOKEN` | Opcional | Vacío | Alternativa para pasar tu sesión de Qobuz por variables en vez de `data/credentials.json`. |
-| `WEBUI_PORT` | Opcional | `8689` | Puerto local del panel web de inicio de sesión OAuth de Qobuz. |
+| `DISCORD_BOT_TOKEN` | ✅ | — | Bot token from the Discord Developer Portal. |
+| `OWNER_DISCORD_ID` | ✅ | — | Your numeric Discord User ID (authorizes Qobuz playback). |
+| `DISCORD_GUILD_ID` | Optional | Empty | Guild ID for instant Slash Command sync. |
+| `QOBUZ_CONNECT_NAME` | Optional | `BotQobuz Discord` | Speaker name displayed inside Qobuz apps. |
+| `QOBUZ_DEVICE_TYPE` | Optional | `speaker` | Qobuz device icon (`speaker`, `headphones`, `streamer`, `computer`, `soundbar`, `tv`, `cast`, `mobile`). |
+| `QOBUZ_MAX_QUALITY` | Optional | `6` | `5` = MP3 320k · `6` = FLAC CD 16/44.1 *(recommended for Discord 48kHz)* · `7` = Hi-Res 96kHz · `27` = Hi-Res 192kHz. |
+| `QOBUZ_ALLOW_OTHERS_WHEN_OWNER_PRESENT` | Optional | `true` | Allow other members in your voice channel to run `/playqobuz` while you are present. |
+| `QOBUZ_CLOUD_CONNECT` | Optional | `true` | Direct Qobuz Cloud registration (`TCP 443`) without relying on local mDNS. |
+| `QOBUZ_USER_ID` / `QOBUZ_AUTH_TOKEN` | Optional | Empty | Optional env-var alternative to `data/credentials.json`. |
+| `WEBUI_PORT` | Optional | `8689` | Local HTTP port for the one-time Qobuz OAuth login UI. |
 
 ---
 
-## ❓ Preguntas Frecuentes (FAQ)
+## ❓ Troubleshooting (FAQ)
 
 <details>
-<summary><b>El bot entra al canal y se ilumina en verde al hablar, pero no se escucha nada</b></summary>
+<summary><b>The bot joins voice and lights up green, but no audio is heard</b></summary>
 
-Instala siempre las dependencias con `pip install -r requirements.txt` sobre **Python 3.12**. `discord.py 2.7.1` requiere `davey>=0.1.0,<0.2.0` para el cifrado de voz DAVE E2EE; `davey 0.2.0` cambia la transición de claves MLS y produce audio silencioso. Este repositorio ya fija la versión exacta.
+Make sure you installed dependencies via `pip install -r requirements.txt` on **Python 3.12**. `discord.py 2.7.1` specifically requires `davey>=0.1.0,<0.2.0` for Discord DAVE E2EE voice encryption; `davey 0.2.0` alters MLS ratchet transitions and causes silent frames. This repository pins the compatible version automatically.
 </details>
 
 <details>
-<summary><b>¿Puedo tener el bot abierto en mi PC y en la nube al mismo tiempo?</b></summary>
+<summary><b>Can I run the bot on my PC and in the cloud at the same time?</b></summary>
 
-No con el mismo `DISCORD_BOT_TOKEN` ni el mismo `QOBUZ_CONNECT_NAME`: dos instancias simultáneas competirían por la voz de Discord y la sesión de Qobuz Connect. Detén la instancia local cuando dejes corriendo la versión 24/7 en la nube.
+Not with the same `DISCORD_BOT_TOKEN` and `QOBUZ_CONNECT_NAME`: running two instances simultaneously will cause them to fight over the Discord voice gateway and Qobuz Connect session. Stop your local instance while the 24/7 cloud deployment is running.
 </details>
 
 <details>
-<summary><b>¿Cómo verifico que todo mi entorno esté sano antes de conectarme?</b></summary>
+<summary><b>How do I run self-checks and unit tests?</b></summary>
 
-Ejecuta el autodiagnóstico integrado o los tests unitarios:
 ```bash
 python -m bot.main --check
 python -m pytest -v
@@ -233,14 +232,14 @@ python -m pytest -v
 
 ---
 
-## 🤝 Créditos y Licencia
+## 🤝 Credits & License
 
-- Construido sobre [discord.py](https://github.com/Rapptz/discord.py), [qobuz-proxy](https://github.com/leolobato/qobuz-proxy), [yt-dlp](https://github.com/yt-dlp/yt-dlp) y [quickjs-ng](https://github.com/quickjs-ng/quickjs).
-- Distribuido bajo la licencia **[MIT](LICENSE)**.
+- Built upon [discord.py](https://github.com/Rapptz/discord.py), [qobuz-proxy](https://github.com/leolobato/qobuz-proxy), [yt-dlp](https://github.com/yt-dlp/yt-dlp), and [quickjs-ng](https://github.com/quickjs-ng/quickjs).
+- Licensed under the **[MIT License](LICENSE)**.
 
 <div align="center">
 
-### ⭐ ¿Te fue útil BotQobuz Discord?
-Si este proyecto te ayuda a disfrutar tu música en alta calidad con tus amigos en Discord, **¡regálale una estrella (`⭐ Star`) arriba a la derecha en GitHub!**
+### ⭐ Enjoying BotQobuz Discord?
+If this project helps you stream lossless music with friends on Discord, **please give it a star (`⭐ Star`) at the top-right of this repository!**
 
 </div>
