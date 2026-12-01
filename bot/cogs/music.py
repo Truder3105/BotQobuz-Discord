@@ -102,6 +102,12 @@ class MusicCog(commands.Cog):
                 "o usa `/playqobuz` mientras el dueño esté en el canal."
             )
             return
+        except Exception as exc:
+            logger.exception("Error inesperado en /play (%s): %s", busqueda, exc)
+            await interaction.followup.send(
+                f"❌ Ocurrió un error al consultar YouTube: `{exc}`"
+            )
+            return
 
         if yt_track is None:
             await interaction.followup.send(

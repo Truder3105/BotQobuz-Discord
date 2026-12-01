@@ -249,6 +249,8 @@ class HybridQobuzDiscordBot(commands.Bot):
             synced = await self.tree.sync()
             logger.info("Sincronizados %d Slash Commands globales", len(synced))
 
+        self.youtube_service.start_background_warmup()
+
     async def on_ready(self) -> None:
         if self.user:
             logger.info("Bot conectado en Discord como %s (ID: %d)", self.user, self.user.id)

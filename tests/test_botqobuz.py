@@ -652,3 +652,9 @@ def test_youtube_bot_check_raises_auth_required_error(monkeypatch) -> None:
     monkeypatch.setattr("bot.youtube_source.yt_dlp.YoutubeDL", BotBlockedYDL)
     with pytest.raises(YouTubeAuthRequiredError):
         YouTubeSourceService._extract_sync("ytsearch1:gamina")
+
+
+def test_quickjs_ejs_provider_registered() -> None:
+    from bot.youtube_source import register_quickjs_ejs_provider
+
+    assert register_quickjs_ejs_provider() is True
